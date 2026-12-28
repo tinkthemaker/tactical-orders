@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <KeyBindingCategoryDef>
+    <defName>TO_TacticalOrders</defName>
+    <label>Tactical Orders</label>
+    <description>Hotkeys for Tactical Orders designators and tools.</description>
+    <isGameUniversal>true</isGameUniversal>
+  </KeyBindingCategoryDef>
+
+  <KeyBindingDef>
+    <defName>TO_AllowAll</defName>
+    <label>Allow all</label>
+    <category>TO_TacticalOrders</category>
+  </KeyBindingDef>
+
+  <KeyBindingDef>
+    <defName>TO_SelectSimilar</defName>
+    <label>Select similar</label>
+    <category>TO_TacticalOrders</category>
+  </KeyBindingDef>
+
+  <KeyBindingDef>
+    <defName>TO_HaulUrgently</defName>
+    <label>Haul urgently</label>
+    <category>TO_TacticalOrders</category>
+  </KeyBindingDef>
+
+  <KeyBindingDef>
+    <defName>TO_FinishOff</defName>
+    <label>Finish off</label>
+    <category>TO_TacticalOrders</category>
+  </KeyBindingDef>
+
+  <KeyBindingDef>
+    <defName>TO_HarvestMature</defName>
+    <label>Harvest fully grown</label>
+    <category>TO_TacticalOrders</category>
+  </KeyBindingDef>
+
+  <KeyBindingDef>
+    <defName>TO_StripMine</defName>
+    <label>Strip mine</label>
+    <category>TO_TacticalOrders</category>
+  </KeyBindingDef>
+</Defs>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Tactical Orders</name>
+  <author>tinkthemaker</author>
+  <packageId>tinkthemaker.tacticalorders</packageId>
+  <modVersion>1.0.0</modVersion>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>Clean-room RimWorld 1.7 tactical orders suite replacing Allow Tool with zero HugsLib dependency: Allow/Forbid All, Select Similar, Haul Urgently, Finish Off, Harvest Fully Grown, Strip Mine, Drafted Party Hunting, special-tree protection, and reverse-designator context menus. Preserves soft reflection interop with Haul Smarter (Hauler's Dream).</description>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+  </loadAfter>
+  <incompatibleWith>
+    <li>worldleader.allowtool</li>
+    <li>unlimitedhugs.allowtool</li>
+  </incompatibleWith>
+</ModMetaData>

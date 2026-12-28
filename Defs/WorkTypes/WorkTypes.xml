@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <WorkTypeDef>
+    <defName>TO_HaulUrgently</defName>
+    <labelShort>haul+</labelShort>
+    <pawnLabel>Urgent hauler</pawnLabel>
+    <gerundLabel>hauling urgently</gerundLabel>
+    <description>Haul items explicitly marked as urgent ahead of routine hauling.</description>
+    <verb>Haul urgently</verb>
+    <naturalPriority>1150</naturalPriority>
+    <requireCapableColonist>false</requireCapableColonist>
+    <alwaysStartActive>true</alwaysStartActive>
+    <workTags>
+      <li>ManualDumb</li>
+      <li>Hauling</li>
+      <li>Commoner</li>
+    </workTags>
+  </WorkTypeDef>
+
+  <WorkTypeDef>
+    <defName>TO_FinishOff</defName>
+    <labelShort>finish off</labelShort>
+    <pawnLabel>Executioner</pawnLabel>
+    <gerundLabel>finishing off</gerundLabel>
+    <description>Quickly dispatch downed targets marked with Finish Off.</description>
+    <verb>Finish off</verb>
+    <naturalPriority>1140</naturalPriority>
+    <requireCapableColonist>false</requireCapableColonist>
+    <alwaysStartActive>true</alwaysStartActive>
+    <workTags>
+      <li>Violent</li>
+    </workTags>
+  </WorkTypeDef>
+</Defs>

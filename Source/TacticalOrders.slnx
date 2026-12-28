@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="TacticalOrders.Core/TacticalOrders.Core.csproj" />
+  <Project Path="TacticalOrders.Tests/TacticalOrders.Tests.csproj" />
+  <Project Path="TacticalOrders/TacticalOrders.csproj" />
+</Solution>

@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>TacticalOrders</AssemblyName>
+    <RootNamespace>TacticalOrders</RootNamespace>
+    <OutputPath>..\..\1.7\Assemblies\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="$(RimWorldRefVersion)" />
+    <PackageReference Include="Lib.Harmony" Version="$(HarmonyVersion)" ExcludeAssets="runtime" />
+    <PackageReference Include="Krafs.Publicizer" Version="$(PublicizerVersion)">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <Publicize Include="Assembly-CSharp" />
+    <ProjectReference Include="..\TacticalOrders.Core\TacticalOrders.Core.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <RimWorldModsDir Condition="'$(RimWorldModsDir)' == ''">$(RIMWORLD_MODS_DIR)</RimWorldModsDir>
+    <ModSrcDir>$(MSBuildProjectDirectory)\..\..</ModSrcDir>
+    <ModDeployDir>$(RimWorldModsDir)\TacticalOrders</ModDeployDir>
+  </PropertyGroup>
+
+  <Target Name="DeployToRimWorld" AfterTargets="Build" Condition="'$(SkipRimWorldDeploy)' != 'true' and '$(RimWorldModsDir)' != '' and Exists('$(RimWorldModsDir)')">
+    <ItemGroup>
+      <_TOAbout Include="$(ModSrcDir)\About\**\*.*" />
+      <_TODefs Include="$(ModSrcDir)\Defs\**\*.*" />
+      <_TOLang Include="$(ModSrcDir)\Languages\**\*.*" />
+      <_TOAsm Include="$(ModSrcDir)\1.7\Assemblies\*.dll" />
+      <_TOLoad Include="$(ModSrcDir)\LoadFolders.xml" />
+    </ItemGroup>
+    <RemoveDir Directories="$(ModDeployDir)\Defs;$(ModDeployDir)\Languages;$(ModDeployDir)\1.7" />
+    <Copy SourceFiles="@(_TOAbout)" DestinationFiles="@(_TOAbout->'$(ModDeployDir)\About\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(_TODefs)" DestinationFiles="@(_TODefs->'$(ModDeployDir)\Defs\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(_TOLang)" DestinationFiles="@(_TOLang->'$(ModDeployDir)\Languages\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(_TOAsm)" DestinationFolder="$(ModDeployDir)\1.7\Assemblies" />
+    <Copy SourceFiles="@(_TOLoad)" DestinationFolder="$(ModDeployDir)" SkipUnchangedFiles="true" />
+    <Message Importance="high" Text="[Tactical Orders] deployed to $(ModDeployDir)" />
+  </Target>
+</Project>

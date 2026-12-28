@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.pdb
+*.deps.json
+dist/
+build/
+.DS_Store
+Thumbs.db

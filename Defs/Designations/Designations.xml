@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Exact defName preserved for Haul Smarter / Hauler's Dream soft-compat reflection probing. -->
+  <DesignationDef>
+    <defName>HaulUrgentlyDesignation</defName>
+    <targetType>Thing</targetType>
+    <texturePath>UI/Designators/Haul</texturePath>
+  </DesignationDef>
+
+  <DesignationDef>
+    <defName>TO_FinishOffDesignation</defName>
+    <targetType>Thing</targetType>
+    <texturePath>UI/Designators/Slaughter</texturePath>
+  </DesignationDef>
+</Defs>

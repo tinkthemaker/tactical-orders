@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <WorkGiverDef>
+    <defName>TO_HaulUrgently</defName>
+    <label>haul items urgently</label>
+    <giverClass>AllowTool.WorkGiver_HaulUrgently</giverClass>
+    <workType>TO_HaulUrgently</workType>
+    <priorityInType>100</priorityInType>
+    <verb>haul urgently</verb>
+    <gerund>hauling urgently</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>TO_FinishOff</defName>
+    <label>finish off downed targets</label>
+    <giverClass>TacticalOrders.Work.WorkGiver_FinishOff</giverClass>
+    <workType>TO_FinishOff</workType>
+    <priorityInType>95</priorityInType>
+    <verb>finish off</verb>
+    <gerund>finishing off</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+</Defs>

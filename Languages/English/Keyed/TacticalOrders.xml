@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TO_SettingsCategory>Tactical Orders</TO_SettingsCategory>
+  <TO_Designator_AllowAll>Allow all</TO_Designator_AllowAll>
+  <TO_Designator_AllowAllDesc>Unforbid all eligible items on the map. Hold Shift to include home-area exclusions.</TO_Designator_AllowAllDesc>
+  <TO_Designator_ForbidAll>Forbid all</TO_Designator_ForbidAll>
+  <TO_Designator_ForbidAllDesc>Forbid all eligible loose items on the map.</TO_Designator_ForbidAllDesc>
+  <TO_Designator_SelectSimilar>Select similar</TO_Designator_SelectSimilar>
+  <TO_Designator_SelectSimilarDesc>Drag to select things matching the current selection. Hold Shift to add; Alt selects all matching on the map.</TO_Designator_SelectSimilarDesc>
+  <TO_Designator_HaulUrgently>Haul urgently</TO_Designator_HaulUrgently>
+  <TO_Designator_HaulUrgentlyDesc>Mark haulable items to be moved ahead of routine hauling.</TO_Designator_HaulUrgentlyDesc>
+  <TO_Designator_FinishOff>Finish off</TO_Designator_FinishOff>
+  <TO_Designator_FinishOffDesc>Designate downed targets for quick execution.</TO_Designator_FinishOffDesc>
+  <TO_Designator_HarvestMature>Harvest fully grown</TO_Designator_HarvestMature>
+  <TO_Designator_HarvestMatureDesc>Designate only mature, fully grown harvestable plants.</TO_Designator_HarvestMatureDesc>
+  <TO_Designator_StripMine>Strip mine</TO_Designator_StripMine>
+  <TO_Designator_StripMineDesc>Designate a grid mining pattern across rock and mountains.</TO_Designator_StripMineDesc>
+  <TO_PartyHuntLabel>Party hunt</TO_PartyHuntLabel>
+  <TO_PartyHuntDesc>While drafted and waiting, automatically shoot nearby wild animals within weapon range.</TO_PartyHuntDesc>
+  <TO_FinishOffOrder>Finish off {0}</TO_FinishOffOrder>
+  <TO_AlertNoStorage>Urgent haul has no storage</TO_AlertNoStorage>
+  <TO_AlertNoStorageDesc>One or more items marked for urgent hauling have no valid storage destination on this map.</TO_AlertNoStorageDesc>
+  <TO_CtxAllowVisible>Allow all matching (map)</TO_CtxAllowVisible>
+  <TO_CtxForbidVisible>Forbid all matching (map)</TO_CtxForbidVisible>
+  <TO_CtxHaulUrgentlyVisible>Haul urgently (all matching on map)</TO_CtxHaulUrgentlyVisible>
+  <TO_CtxSelectSimilarMap>Select all matching (map)</TO_CtxSelectSimilarMap>
+  <TO_ProtectSpecialTrees>Protect Anima and Gauranlen trees from area drags</TO_ProtectSpecialTrees>
+  <TO_PartyHuntAutoFinishOff>Auto-apply Finish Off to downed hunted animals</TO_PartyHuntAutoFinishOff>
+  <TO_PartyHuntAutoUnforbid>Auto-unforbid animals killed while party hunting</TO_PartyHuntAutoUnforbid>
+  <TO_PartyHuntExcludePredators>Party hunt excludes predators</TO_PartyHuntExcludePredators>
+  <TO_FinishOffAllowAnimals>Allow Finish Off on colony animals</TO_FinishOffAllowAnimals>
+  <TO_FinishOffAllowMechs>Allow Finish Off on mechanoids (Biotech)</TO_FinishOffAllowMechs>
+  <TO_FinishOffAllowEntities>Allow Finish Off on anomalies (Anomaly)</TO_FinishOffAllowEntities>
+  <TO_FinishOffMinMelee>Finish Off minimum melee skill: {0}</TO_FinishOffMinMelee>
+  <TO_AllowAllExcludeRotten>Allow All excludes rotten items</TO_AllowAllExcludeRotten>
+  <TO_AllowAllExcludeTainted>Allow All excludes tainted apparel</TO_AllowAllExcludeTainted>
+  <TO_AllowAllExcludeChunks>Allow All excludes chunks</TO_AllowAllExcludeChunks>
+  <TO_ShowNoStorageAlert>Show alert when urgent haul lacks storage</TO_ShowNoStorageAlert>
+  <TO_EnableReverseContextMenu>Enable right-click context menu on reverse designators</TO_EnableReverseContextMenu>
+  <TO_StripMineSpacingX>Strip mine horizontal spacing: {0}</TO_StripMineSpacingX>
+  <TO_StripMineSpacingY>Strip mine vertical spacing: {0}</TO_StripMineSpacingY>
+  <TO_StripMineMaxCells>Strip mine max cells per drag: {0}</TO_StripMineMaxCells>
+</LanguageData>
