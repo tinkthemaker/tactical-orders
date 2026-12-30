@@ -11,15 +11,25 @@ using Verse.AI;
 
 namespace TacticalOrders.Patches
 {
-    [HarmonyPatch]
     internal static class TacticalOrdersPatches
     {
         [ThreadStatic]
         internal static bool InAreaDrag;
 
-        [HarmonyPatch(typeof(DesignationCategoryDef), nameof(DesignationCategoryDef.ResolveDesignators))]
+        internal static void AddIfMissing<T>(List<Designator> list) where T : Designator, new()
+        {
+            for (int i = 0; i < list.Count; i++)
+                if (list[i] is T)
+                    return;
+            list.Add(new T());
+        }
+    }
+
+    [HarmonyPatch(typeof(DesignationCategoryDef), nameof(DesignationCategoryDef.ResolveDesignators))]
+    internal static class Patch_ResolveDesignators
+    {
         [HarmonyPostfix]
-        public static void ResolveDesignators_Postfix(DesignationCategoryDef __instance)
+        public static void Postfix(DesignationCategoryDef __instance)
         {
             if (__instance == null || !string.Equals(__instance.defName, "Orders", StringComparison.Ordinal))
                 return;
@@ -28,39 +38,37 @@ namespace TacticalOrders.Patches
             if (list == null)
                 return;
 
-            AddIfMissing<Designator_AllowAll>(list);
-            AddIfMissing<Designator_ForbidAll>(list);
-            AddIfMissing<Designator_SelectSimilar>(list);
-            AddIfMissing<Designator_HaulUrgently>(list);
-            AddIfMissing<Designator_FinishOff>(list);
-            AddIfMissing<Designator_HarvestMature>(list);
-            AddIfMissing<Designator_StripMine>(list);
+            TacticalOrdersPatches.AddIfMissing<Designator_AllowAll>(list);
+            TacticalOrdersPatches.AddIfMissing<Designator_ForbidAll>(list);
+            TacticalOrdersPatches.AddIfMissing<Designator_SelectSimilar>(list);
+            TacticalOrdersPatches.AddIfMissing<Designator_HaulUrgently>(list);
+            TacticalOrdersPatches.AddIfMissing<Designator_FinishOff>(list);
+            TacticalOrdersPatches.AddIfMissing<Designator_HarvestMature>(list);
+            TacticalOrdersPatches.AddIfMissing<Designator_StripMine>(list);
         }
+    }
 
-        private static void AddIfMissing<T>(List<Designator> list) where T : Designator, new()
-        {
-            for (int i = 0; i < list.Count; i++)
-                if (list[i] is T)
-                    return;
-            list.Add(new T());
-        }
-
-        [HarmonyPatch(typeof(ReverseDesignatorDatabase), nameof(ReverseDesignatorDatabase.InitDesignators))]
+    [HarmonyPatch(typeof(ReverseDesignatorDatabase), nameof(ReverseDesignatorDatabase.InitDesignators))]
+    internal static class Patch_ReverseInitDesignators
+    {
         [HarmonyPostfix]
-        public static void ReverseInit_Postfix(ReverseDesignatorDatabase __instance)
+        public static void Postfix(ReverseDesignatorDatabase __instance)
         {
             List<Designator> des = __instance?.desList;
             if (des == null)
                 return;
-            AddIfMissing<Designator_HaulUrgently>(des);
-            AddIfMissing<Designator_FinishOff>(des);
-            AddIfMissing<Designator_HarvestMature>(des);
+            TacticalOrdersPatches.AddIfMissing<Designator_HaulUrgently>(des);
+            TacticalOrdersPatches.AddIfMissing<Designator_FinishOff>(des);
+            TacticalOrdersPatches.AddIfMissing<Designator_HarvestMature>(des);
         }
+    }
 
-        // Append-only: never overwrites __result so sibling mod gizmos are preserved.
-        [HarmonyPatch(typeof(CompForbiddable), nameof(CompForbiddable.CompGetGizmosExtra))]
+    // Append-only: never overwrites __result so sibling mod gizmos are preserved.
+    [HarmonyPatch(typeof(CompForbiddable), nameof(CompForbiddable.CompGetGizmosExtra))]
+    internal static class Patch_CompForbiddableGizmos
+    {
         [HarmonyPostfix]
-        public static IEnumerable<Gizmo> CompForbiddableGizmos_Postfix(IEnumerable<Gizmo> __result, CompForbiddable __instance)
+        public static IEnumerable<Gizmo> Postfix(IEnumerable<Gizmo> __result, CompForbiddable __instance)
         {
             if (__result != null)
             {
@@ -92,10 +100,13 @@ namespace TacticalOrders.Patches
                 }
             };
         }
+    }
 
-        [HarmonyPatch(typeof(Designator), nameof(Designator.CreateReverseDesignationGizmo))]
+    [HarmonyPatch(typeof(Designator), nameof(Designator.CreateReverseDesignationGizmo))]
+    internal static class Patch_CreateReverseDesignationGizmo
+    {
         [HarmonyPostfix]
-        public static void CreateReverseGizmo_Postfix(Designator __instance, Thing t, ref Command_Action __result)
+        public static void Postfix(Designator __instance, Thing t, ref Command_Action __result)
         {
             if (__result == null || t == null || !t.Spawned || t.Map == null)
                 return;
@@ -146,81 +157,92 @@ namespace TacticalOrders.Patches
                 };
             }
         }
+    }
 
-        [HarmonyPatch(typeof(Designator_PlantsCut), nameof(Designator_PlantsCut.DesignateMultiCell))]
+    // DesignateMultiCell is declared on Verse.Designator (not overridden on PlantsCut / PlantsHarvestWood).
+    [HarmonyPatch(typeof(Designator), nameof(Designator.DesignateMultiCell))]
+    internal static class Patch_DesignatorMultiCell
+    {
         [HarmonyPrefix]
-        public static void PlantsCutMulti_Prefix() => InAreaDrag = true;
-
-        [HarmonyPatch(typeof(Designator_PlantsCut), nameof(Designator_PlantsCut.DesignateMultiCell))]
-        [HarmonyFinalizer]
-        public static Exception PlantsCutMulti_Finalizer(Exception __exception)
+        public static void Prefix(Designator __instance, out bool __state)
         {
-            InAreaDrag = false;
-            return __exception;
+            __state = TacticalOrdersPatches.InAreaDrag;
+            if (__instance is Designator_PlantsCut or Designator_PlantsHarvestWood)
+                TacticalOrdersPatches.InAreaDrag = true;
         }
 
-        [HarmonyPatch(typeof(Designator_PlantsCut), nameof(Designator_PlantsCut.CanDesignateThing))]
+        [HarmonyFinalizer]
+        public static Exception Finalizer(Exception __exception, bool __state)
+        {
+            TacticalOrdersPatches.InAreaDrag = __state;
+            return __exception;
+        }
+    }
+
+    [HarmonyPatch(typeof(Designator_PlantsCut), nameof(Designator_PlantsCut.CanDesignateThing))]
+    internal static class Patch_PlantsCutCanDesignateThing
+    {
         [HarmonyPostfix]
-        public static void PlantsCutCanDesignate_Postfix(Thing t, ref AcceptanceReport __result)
+        public static void Postfix(Thing t, ref AcceptanceReport __result)
         {
             if (!__result.Accepted || t == null)
                 return;
             bool block = TreeProtectionRules.ShouldBlockAreaDesignation(
                 t.def?.defName,
                 TacticalOrdersMod.Settings?.protectSpecialTrees ?? true,
-                InAreaDrag,
+                TacticalOrdersPatches.InAreaDrag,
                 ModsConfig.RoyaltyActive,
                 ModsConfig.IdeologyActive);
             if (block)
                 __result = false;
         }
+    }
 
-        [HarmonyPatch(typeof(Designator_PlantsHarvestWood), nameof(Designator_PlantsHarvestWood.DesignateMultiCell))]
-        [HarmonyPrefix]
-        public static void HarvestWoodMulti_Prefix() => InAreaDrag = true;
-
-        [HarmonyPatch(typeof(Designator_PlantsHarvestWood), nameof(Designator_PlantsHarvestWood.DesignateMultiCell))]
-        [HarmonyFinalizer]
-        public static Exception HarvestWoodMulti_Finalizer(Exception __exception)
-        {
-            InAreaDrag = false;
-            return __exception;
-        }
-
-        [HarmonyPatch(typeof(Designator_PlantsHarvestWood), nameof(Designator_PlantsHarvestWood.CanDesignateThing))]
+    [HarmonyPatch(typeof(Designator_PlantsHarvestWood), nameof(Designator_PlantsHarvestWood.CanDesignateThing))]
+    internal static class Patch_HarvestWoodCanDesignateThing
+    {
         [HarmonyPostfix]
-        public static void HarvestWoodCanDesignate_Postfix(Thing t, ref AcceptanceReport __result)
+        public static void Postfix(Thing t, ref AcceptanceReport __result)
         {
             if (!__result.Accepted || t == null)
                 return;
             bool block = TreeProtectionRules.ShouldBlockAreaDesignation(
                 t.def?.defName,
                 TacticalOrdersMod.Settings?.protectSpecialTrees ?? true,
-                InAreaDrag,
+                TacticalOrdersPatches.InAreaDrag,
                 ModsConfig.RoyaltyActive,
                 ModsConfig.IdeologyActive);
             if (block)
                 __result = false;
         }
+    }
 
-        [HarmonyPatch(typeof(DesignationManager), nameof(DesignationManager.AddDesignation))]
+    [HarmonyPatch(typeof(DesignationManager), nameof(DesignationManager.AddDesignation))]
+    internal static class Patch_AddDesignation
+    {
         [HarmonyPostfix]
-        public static void AddDesignation_Postfix(DesignationManager __instance, Designation newDes)
+        public static void Postfix(DesignationManager __instance, Designation newDes)
         {
             __instance?.map?.GetComponent<UrgentHaulMapComponent>()?.NotifyDesignationAdded(newDes);
         }
+    }
 
-        [HarmonyPatch(typeof(DesignationManager), nameof(DesignationManager.RemoveDesignation))]
+    [HarmonyPatch(typeof(DesignationManager), nameof(DesignationManager.RemoveDesignation))]
+    internal static class Patch_RemoveDesignation
+    {
         [HarmonyPostfix]
-        public static void RemoveDesignation_Postfix(DesignationManager __instance, Designation des)
+        public static void Postfix(DesignationManager __instance, Designation des)
         {
             __instance?.map?.GetComponent<UrgentHaulMapComponent>()?.NotifyDesignationRemoved(des);
         }
+    }
 
-        // Clear urgent-haul designation ONLY after vanilla placement succeeds (partial-stack safe).
-        [HarmonyPatch(typeof(Toils_Haul), nameof(Toils_Haul.PlaceHauledThingInCell))]
+    // Clear urgent-haul designation ONLY after vanilla placement succeeds (partial-stack safe).
+    [HarmonyPatch(typeof(Toils_Haul), nameof(Toils_Haul.PlaceHauledThingInCell))]
+    internal static class Patch_PlaceHauledThingInCell
+    {
         [HarmonyPostfix]
-        public static void PlaceHauledThingInCell_Postfix(ref Toil __result, bool storageMode)
+        public static void Postfix(ref Toil __result, bool storageMode)
         {
             if (!storageMode || __result == null)
                 return;
@@ -239,27 +261,36 @@ namespace TacticalOrders.Patches
                     carried.Map.designationManager.TryRemoveDesignationOn(carried, TacticalOrdersDefOf.HaulUrgentlyDesignation);
             };
         }
+    }
 
-        [HarmonyPatch(typeof(Pawn_DraftController), nameof(Pawn_DraftController.Drafted), MethodType.Setter)]
+    [HarmonyPatch(typeof(Pawn_DraftController), nameof(Pawn_DraftController.Drafted), MethodType.Setter)]
+    internal static class Patch_DraftedSetter
+    {
         [HarmonyPostfix]
-        public static void DraftedSetter_Postfix(Pawn_DraftController __instance, bool value)
+        public static void Postfix(Pawn_DraftController __instance, bool value)
         {
             if (!value)
                 DraftedHuntCoordinator.Reset(__instance?.pawn);
         }
+    }
 
-        // Non-destructive Postfix: preserves VEF MeleeReach/MVCF and Fire & Hazard Discipline transpiler.
-        [HarmonyPatch(typeof(JobDriver_Wait), "CheckForAutoAttack")]
+    // Non-destructive Postfix: preserves VEF MeleeReach/MVCF and Fire & Hazard Discipline transpiler.
+    [HarmonyPatch(typeof(JobDriver_Wait), "CheckForAutoAttack")]
+    internal static class Patch_CheckForAutoAttack
+    {
         [HarmonyPostfix]
-        public static void CheckForAutoAttack_Postfix(JobDriver_Wait __instance)
+        public static void Postfix(JobDriver_Wait __instance)
         {
             if (__instance?.pawn != null)
                 DraftedHuntCoordinator.TryAutoHunt(__instance.pawn);
         }
+    }
 
-        [HarmonyPatch(typeof(Pawn), nameof(Pawn.GetGizmos))]
+    [HarmonyPatch(typeof(Pawn), nameof(Pawn.GetGizmos))]
+    internal static class Patch_PawnGizmos
+    {
         [HarmonyPostfix]
-        public static IEnumerable<Gizmo> PawnGizmos_Postfix(IEnumerable<Gizmo> __result, Pawn __instance)
+        public static IEnumerable<Gizmo> Postfix(IEnumerable<Gizmo> __result, Pawn __instance)
         {
             if (__result != null)
             {
@@ -278,20 +309,26 @@ namespace TacticalOrders.Patches
                 toggleAction = () => DraftedHuntCoordinator.SetEnabled(__instance, !DraftedHuntCoordinator.IsEnabled(__instance))
             };
         }
+    }
 
-        [HarmonyPatch(typeof(Pawn), nameof(Pawn.Kill))]
+    [HarmonyPatch(typeof(Pawn), nameof(Pawn.Kill))]
+    internal static class Patch_PawnKill
+    {
         [HarmonyPostfix]
-        public static void PawnKill_Postfix(Pawn __instance)
+        public static void Postfix(Pawn __instance)
         {
             if (__instance == null || !DraftedHuntCoordinator.ConsumeHunted(__instance))
                 return;
             if (TacticalOrdersMod.Settings?.partyHuntAutoUnforbid == true && __instance.Corpse != null)
                 __instance.Corpse.SetForbidden(false, warnOnFail: false);
         }
+    }
 
-        [HarmonyPatch(typeof(ThingWithComps), nameof(ThingWithComps.GetFloatMenuOptions))]
+    [HarmonyPatch(typeof(ThingWithComps), nameof(ThingWithComps.GetFloatMenuOptions))]
+    internal static class Patch_ThingFloatMenuOptions
+    {
         [HarmonyPostfix]
-        public static IEnumerable<FloatMenuOption> FloatMenu_Postfix(IEnumerable<FloatMenuOption> __result, ThingWithComps __instance, Pawn selPawn)
+        public static IEnumerable<FloatMenuOption> Postfix(IEnumerable<FloatMenuOption> __result, ThingWithComps __instance, Pawn selPawn)
         {
             if (__result != null)
             {

@@ -7,7 +7,14 @@
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
-  <description>Clean-room RimWorld 1.7 tactical orders suite replacing Allow Tool with zero HugsLib dependency: Allow/Forbid All, Select Similar, Haul Urgently, Finish Off, Harvest Fully Grown, Strip Mine, Drafted Party Hunting, special-tree protection, and reverse-designator context menus. Preserves soft reflection interop with Haul Smarter (Hauler's Dream).</description>
+  <description>Tactical Orders replaces Allow Tool for RimWorld 1.7 without needing HugsLib.
+
+- Everyday orders: Allow All, Forbid All, Select Similar, Haul Urgently, Finish Off, Harvest Fully Grown, and Strip Mine with adjustable spacing and a safety cell limit.
+- Drafted hunting: Turn on Party Hunting on drafted colonists to hunt nearby wildlife automatically, with options to finish off downed targets and unforbid kills.
+- Tree protection: Area-drag cut and wood-harvest orders skip Anima trees (Royalty) and Gauranlen trees (Ideology) so you don't chop them by accident.
+- Right-click quick actions: Right-click the Haul Urgently gizmo to mark every matching visible item on the map or select similar items.
+
+Works alongside Hauler's Dream / Haul Smarter. Requires Harmony only; no HugsLib needed.</description>
   <modDependencies>
     <li>
       <packageId>brrainz.harmony</packageId>

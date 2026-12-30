@@ -71,7 +71,19 @@ namespace TacticalOrders
         {
             Settings = GetSettings<TacticalOrdersSettings>();
             var harmony = new HarmonyLib.Harmony(HarmonyId);
-            harmony.PatchAll(typeof(TacticalOrdersMod).Assembly);
+            foreach (System.Type type in typeof(TacticalOrdersMod).Assembly.GetTypes())
+            {
+                if (!type.IsDefined(typeof(HarmonyLib.HarmonyPatch), inherit: false))
+                    continue;
+                try
+                {
+                    harmony.CreateClassProcessor(type).Patch();
+                }
+                catch (System.Exception ex)
+                {
+                    Log.Error($"[Tactical Orders] Harmony patch failed for {type.Name}: {ex}");
+                }
+            }
         }
 
         public override string SettingsCategory() => "TO_SettingsCategory".Translate();
