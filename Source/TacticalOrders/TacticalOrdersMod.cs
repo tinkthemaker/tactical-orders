@@ -39,6 +39,7 @@ namespace TacticalOrders
         public int stripMineSpacingX = 3;
         public int stripMineSpacingY = 3;
         public int stripMineMaxCells = 5000;
+        public int mineVeinMaxCells = 120;
 
         public override void ExposeData()
         {
@@ -59,6 +60,7 @@ namespace TacticalOrders
             Scribe_Values.Look(ref stripMineSpacingX, "stripMineSpacingX", 3);
             Scribe_Values.Look(ref stripMineSpacingY, "stripMineSpacingY", 3);
             Scribe_Values.Look(ref stripMineMaxCells, "stripMineMaxCells", 5000);
+            Scribe_Values.Look(ref mineVeinMaxCells, "mineVeinMaxCells", 120);
         }
     }
 
@@ -116,6 +118,7 @@ namespace TacticalOrders
                 Settings.stripMineSpacingX = (int)listing.SliderLabeled("TO_StripMineSpacingX".Translate(Settings.stripMineSpacingX), Settings.stripMineSpacingX, 1f, 8f);
                 Settings.stripMineSpacingY = (int)listing.SliderLabeled("TO_StripMineSpacingY".Translate(Settings.stripMineSpacingY), Settings.stripMineSpacingY, 1f, 8f);
                 Settings.stripMineMaxCells = (int)listing.SliderLabeled("TO_StripMineMaxCells".Translate(Settings.stripMineMaxCells), Settings.stripMineMaxCells, 500f, 15000f);
+                Settings.mineVeinMaxCells = (int)listing.SliderLabeled("TO_MineVeinMaxCells".Translate(Settings.mineVeinMaxCells), Settings.mineVeinMaxCells, 20f, 400f);
             }
             finally
             {

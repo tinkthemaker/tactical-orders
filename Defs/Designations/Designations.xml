@@ -4,12 +4,12 @@
   <DesignationDef>
     <defName>HaulUrgentlyDesignation</defName>
     <targetType>Thing</targetType>
-    <texturePath>UI/Designators/Haul</texturePath>
+    <texturePath>UI/TacticalOrders/HaulUrgently</texturePath>
   </DesignationDef>
 
   <DesignationDef>
     <defName>TO_FinishOffDesignation</defName>
     <targetType>Thing</targetType>
-    <texturePath>UI/Designators/Slaughter</texturePath>
+    <texturePath>UI/TacticalOrders/FinishOff</texturePath>
   </DesignationDef>
 </Defs>

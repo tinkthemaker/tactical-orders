@@ -38,6 +38,11 @@ namespace TacticalOrders.Work
                 HuntedTargetIds.Add(target.thingIDNumber);
         }
 
+        public static bool IsHunted(Pawn target)
+        {
+            return target != null && HuntedTargetIds.Contains(target.thingIDNumber);
+        }
+
         public static bool ConsumeHunted(Pawn target)
         {
             return target != null && HuntedTargetIds.Remove(target.thingIDNumber);

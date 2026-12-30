@@ -45,6 +45,7 @@ namespace TacticalOrders.Patches
             TacticalOrdersPatches.AddIfMissing<Designator_FinishOff>(list);
             TacticalOrdersPatches.AddIfMissing<Designator_HarvestMature>(list);
             TacticalOrdersPatches.AddIfMissing<Designator_StripMine>(list);
+            TacticalOrdersPatches.AddIfMissing<TacticalOrders.Designators.Designator_MineVein>(list);
         }
     }
 
@@ -85,7 +86,7 @@ namespace TacticalOrders.Patches
             {
                 defaultLabel = "TO_Designator_HaulUrgently".Translate(),
                 defaultDesc = "TO_Designator_HaulUrgentlyDesc".Translate(),
-                icon = ContentFinder<Texture2D>.Get("UI/Designators/Haul", reportFailure: false),
+                icon = TacticalOrderIcons.Get("UI/TacticalOrders/HaulUrgently", "UI/Designators/Haul"),
                 isActive = () => isUrgent,
                 toggleAction = () =>
                 {
@@ -304,7 +305,7 @@ namespace TacticalOrders.Patches
             {
                 defaultLabel = "TO_PartyHuntLabel".Translate(),
                 defaultDesc = "TO_PartyHuntDesc".Translate(),
-                icon = ContentFinder<Texture2D>.Get("UI/Designators/Hunt", reportFailure: false),
+                icon = TacticalOrderIcons.Get("UI/TacticalOrders/PartyHunt", "UI/Designators/Hunt"),
                 isActive = () => DraftedHuntCoordinator.IsEnabled(__instance),
                 toggleAction = () => DraftedHuntCoordinator.SetEnabled(__instance, !DraftedHuntCoordinator.IsEnabled(__instance))
             };
@@ -321,6 +322,24 @@ namespace TacticalOrders.Patches
                 return;
             if (TacticalOrdersMod.Settings?.partyHuntAutoUnforbid == true && __instance.Corpse != null)
                 __instance.Corpse.SetForbidden(false, warnOnFail: false);
+        }
+    }
+
+    [HarmonyPatch(typeof(Pawn_HealthTracker), "MakeDowned")]
+    internal static class Patch_PawnMakeDowned
+    {
+        [HarmonyPostfix]
+        public static void Postfix(Pawn_HealthTracker __instance)
+        {
+            if (TacticalOrdersMod.Settings?.partyHuntAutoFinishOff != true)
+                return;
+            Pawn pawn = __instance?.pawn;
+            if (pawn == null || pawn.Dead || !pawn.Downed || !pawn.Spawned || pawn.Map == null)
+                return;
+            if (!DraftedHuntCoordinator.IsHunted(pawn))
+                return;
+            if (pawn.Map.designationManager.DesignationOn(pawn, TacticalOrdersDefOf.TO_FinishOffDesignation) == null)
+                pawn.Map.designationManager.AddDesignation(new Designation(pawn, TacticalOrdersDefOf.TO_FinishOffDesignation));
         }
     }
 

@@ -7,12 +7,12 @@
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
-  <description>Tactical Orders replaces Allow Tool for RimWorld 1.7 without needing HugsLib.
+  <description>Tactical Orders replaces Allow Tool for RimWorld 1.7 without needing HugsLib, with custom icons and expanded mining, selection, and hunting controls.
 
-- Everyday orders: Allow All, Forbid All, Select Similar, Haul Urgently, Finish Off, Harvest Fully Grown, and Strip Mine with adjustable spacing and a safety cell limit.
-- Drafted hunting: Turn on Party Hunting on drafted colonists to hunt nearby wildlife automatically, with options to finish off downed targets and unforbid kills.
+- Everyday orders: Allow All, Forbid All, Select Similar (box drag, Shift to add, Alt-click for whole map, right-click for screen), Haul Urgently, Finish Off, and Harvest Fully Grown. Allow/Forbid All show item counts and right-click scope menus (map, on screen, outside home area).
+- Smarter mining: Strip Mine previews its staggered grid live while you drag, and Mine Connected Vein marks an entire visible ore vein in one click up to your configured cell limit.
+- Drafted hunting: Turn on Party Hunting on drafted colonists to shoot nearby wild animals automatically, with working options to finish off downed targets and unforbid kills.
 - Tree protection: Area-drag cut and wood-harvest orders skip Anima trees (Royalty) and Gauranlen trees (Ideology) so you don't chop them by accident.
-- Right-click quick actions: Right-click the Haul Urgently gizmo to mark every matching visible item on the map or select similar items.
 
 Works alongside Hauler's Dream / Haul Smarter. Requires Harmony only; no HugsLib needed.</description>
   <modDependencies>

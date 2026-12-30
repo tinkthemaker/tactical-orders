@@ -42,4 +42,10 @@
     <label>Strip mine</label>
     <category>TO_TacticalOrders</category>
   </KeyBindingDef>
+
+  <KeyBindingDef>
+    <defName>TO_MineVein</defName>
+    <label>Mine connected vein</label>
+    <category>TO_TacticalOrders</category>
+  </KeyBindingDef>
 </Defs>

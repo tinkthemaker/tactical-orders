@@ -197,4 +197,77 @@ namespace TacticalOrders.Core
                 && string.Equals(candidateDefName, referenceDefName, StringComparison.Ordinal);
         }
     }
+
+    public static class AllowAllFilter
+    {
+        public static bool ShouldAllow(
+            bool isForbidden,
+            bool isFogged,
+            bool isRotten,
+            bool isTaintedApparel,
+            bool isChunk,
+            bool inHomeArea,
+            bool includeRotten,
+            bool excludeTainted,
+            bool excludeChunks,
+            bool outsideHomeOnly)
+        {
+            if (!isForbidden || isFogged)
+                return false;
+            if (outsideHomeOnly && inHomeArea)
+                return false;
+            if (!includeRotten && isRotten)
+                return false;
+            if (excludeTainted && isTaintedApparel)
+                return false;
+            if (excludeChunks && isChunk)
+                return false;
+            return true;
+        }
+    }
+
+    public static class VeinFloodFill
+    {
+        private static readonly (int dx, int dz)[] Cardinals =
+        {
+            (1, 0), (-1, 0), (0, 1), (0, -1)
+        };
+
+        /// <summary>
+        /// Iterative 4-neighbor BFS flood-fill over matching connected vein cells with a hard cap.
+        /// </summary>
+        public static List<GridCell> CollectConnectedCells(
+            GridCell start,
+            int maxCells,
+            Func<GridCell, bool> matches)
+        {
+            var result = new List<GridCell>();
+            if (matches == null || maxCells <= 0 || !matches(start))
+                return result;
+
+            var visited = new HashSet<(int, int)>();
+            var queue = new Queue<GridCell>();
+            visited.Add((start.X, start.Z));
+            queue.Enqueue(start);
+
+            while (queue.Count > 0 && result.Count < maxCells)
+            {
+                GridCell current = queue.Dequeue();
+                result.Add(current);
+                if (result.Count >= maxCells)
+                    break;
+
+                for (int i = 0; i < Cardinals.Length; i++)
+                {
+                    var next = new GridCell(current.X + Cardinals[i].dx, current.Z + Cardinals[i].dz);
+                    if (!visited.Add((next.X, next.Z)))
+                        continue;
+                    if (matches(next))
+                        queue.Enqueue(next);
+                }
+            }
+
+            return result;
+        }
+    }
 }

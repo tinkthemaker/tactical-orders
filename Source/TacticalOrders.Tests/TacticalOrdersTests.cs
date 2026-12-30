@@ -126,5 +126,37 @@ namespace TacticalOrders.Tests
             Assert.True(foundWgHaulUrgently && foundWgJobOnThing, "Missing AllowTool.WorkGiver_HaulUrgently.JobOnThing shim.");
             Assert.True(foundJdFinishOff && foundJdMakeNewToils, "Missing AllowTool.JobDriver_FinishOff.MakeNewToils shim.");
         }
+
+        [Fact]
+        public void VeinFloodFill_CollectsConnectedClusterAndRespectsCapAndBarriers()
+        {
+            var ore = new System.Collections.Generic.HashSet<(int, int)>
+            {
+                (0, 0), (1, 0), (2, 0), (2, 1), (3, 1),
+                (10, 10) // disconnected island
+            };
+
+            var cluster = VeinFloodFill.CollectConnectedCells(new GridCell(0, 0), maxCells: 50, gc => ore.Contains((gc.X, gc.Z)));
+            Assert.Equal(5, cluster.Count);
+            Assert.DoesNotContain(cluster, c => c.X == 10 && c.Z == 10);
+
+            var capped = VeinFloodFill.CollectConnectedCells(new GridCell(0, 0), maxCells: 3, gc => ore.Contains((gc.X, gc.Z)));
+            Assert.Equal(3, capped.Count);
+
+            var empty = VeinFloodFill.CollectConnectedCells(new GridCell(5, 5), maxCells: 10, gc => ore.Contains((gc.X, gc.Z)));
+            Assert.Empty(empty);
+        }
+
+        [Fact]
+        public void AllowAllFilter_RespectsRottenTaintedChunkAndOutsideHomeRules()
+        {
+            Assert.True(AllowAllFilter.ShouldAllow(isForbidden: true, isFogged: false, isRotten: false, isTaintedApparel: false, isChunk: false, inHomeArea: true, includeRotten: false, excludeTainted: true, excludeChunks: true, outsideHomeOnly: false));
+            Assert.False(AllowAllFilter.ShouldAllow(true, false, isRotten: true, false, false, false, includeRotten: false, true, true, false));
+            Assert.True(AllowAllFilter.ShouldAllow(true, false, isRotten: true, false, false, false, includeRotten: true, true, true, false));
+            Assert.False(AllowAllFilter.ShouldAllow(true, false, false, isTaintedApparel: true, false, false, includeRotten: false, excludeTainted: true, true, false));
+            Assert.False(AllowAllFilter.ShouldAllow(true, false, false, false, isChunk: true, false, includeRotten: false, true, excludeChunks: true, false));
+            Assert.False(AllowAllFilter.ShouldAllow(true, false, false, false, false, inHomeArea: true, includeRotten: false, true, true, outsideHomeOnly: true));
+            Assert.True(AllowAllFilter.ShouldAllow(true, false, false, false, false, inHomeArea: false, includeRotten: false, true, true, outsideHomeOnly: true));
+        }
     }
 }

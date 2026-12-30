@@ -25,13 +25,15 @@
       <_TOAbout Include="$(ModSrcDir)\About\**\*.*" />
       <_TODefs Include="$(ModSrcDir)\Defs\**\*.*" />
       <_TOLang Include="$(ModSrcDir)\Languages\**\*.*" />
+      <_TOTex Include="$(ModSrcDir)\Textures\**\*.*" />
       <_TOAsm Include="$(ModSrcDir)\1.7\Assemblies\*.dll" />
       <_TOLoad Include="$(ModSrcDir)\LoadFolders.xml" />
     </ItemGroup>
-    <RemoveDir Directories="$(ModDeployDir)\Defs;$(ModDeployDir)\Languages;$(ModDeployDir)\1.7" />
+    <RemoveDir Directories="$(ModDeployDir)\Defs;$(ModDeployDir)\Languages;$(ModDeployDir)\Textures;$(ModDeployDir)\1.7" />
     <Copy SourceFiles="@(_TOAbout)" DestinationFiles="@(_TOAbout->'$(ModDeployDir)\About\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
     <Copy SourceFiles="@(_TODefs)" DestinationFiles="@(_TODefs->'$(ModDeployDir)\Defs\%(RecursiveDir)%(Filename)%(Extension)')" />
     <Copy SourceFiles="@(_TOLang)" DestinationFiles="@(_TOLang->'$(ModDeployDir)\Languages\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(_TOTex)" DestinationFiles="@(_TOTex->'$(ModDeployDir)\Textures\%(RecursiveDir)%(Filename)%(Extension)')" />
     <Copy SourceFiles="@(_TOAsm)" DestinationFolder="$(ModDeployDir)\1.7\Assemblies" />
     <Copy SourceFiles="@(_TOLoad)" DestinationFolder="$(ModDeployDir)" SkipUnchangedFiles="true" />
     <Message Importance="high" Text="[Tactical Orders] deployed to $(ModDeployDir)" />
